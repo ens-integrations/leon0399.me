@@ -4,16 +4,16 @@ import { Icon } from '@iconify/react'
 import { useMemo } from 'react'
 // Types
 import { DetailedHTMLProps, FC, HTMLAttributes } from 'react'
-import { useAccount, useDisconnect, useEnsAvatar, useEnsName } from 'wagmi'
+import { useAccount, useDisconnect } from 'wagmi'
 
+import { useEnsProfile } from '../../../hooks/useEnsProfile'
 import Button from '../../atoms/Button'
 
 type Props = DetailedHTMLProps<HTMLAttributes<HTMLDivElement>, HTMLDivElement>
 
 const Profile: FC<Props> = ({ className, ...props }) => {
   const { address, connector } = useAccount()
-  const { data: ensName } = useEnsName({ address })
-  const { data: ensAvatar } = useEnsAvatar({ address })
+  const { ensName, ensAvatar } = useEnsProfile(address)
   const { disconnect } = useDisconnect()
 
   const displayAddress = useMemo(
